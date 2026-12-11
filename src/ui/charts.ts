@@ -73,18 +73,22 @@ export class History {
 }
 
 const TICK_SECONDS = 15;
+// Colour encodes role, not reservoir: water is blue in both plots, thresholds
+// are red as on the vessel and slider, and what the reader adds is ochre.
 const COLORS = {
-  water: ["#1f7a76", "#4a7fa5"],
-  threshold: "#a15446",
-  equilibrium: "#8a9185",
-  event: "#2f3438",
-  pulse: "#6b5bb0",
-  grid: "#e7e8ea",
-  minorGrid: "#f0f1f2",
-  label: "#6b7076",
-  shade: "#9aa1a826",
-  shadeEdge: "#9aa1a866",
+  water: "#2f6496",
+  waterFill: "#2f64960f",
+  threshold: "#b3362c",
+  equilibrium: "#7d878f",
+  event: "#1e2b38",
+  pulse: "#96640f",
+  grid: "#e3e7e9",
+  minorGrid: "#eef1f2",
+  label: "#5b6570",
+  shade: "#7d878f1f",
+  shadeEdge: "#7d878f59",
 };
+const LABEL_FONT = '500 11px Barlow, "Avenir Next", "Segoe UI", sans-serif';
 
 /** A tidy axis step: at most five divisions, from a short list of round values. */
 function niceStep(largest: number): number {
@@ -164,7 +168,7 @@ export function createCharts(
         left + ((t - minT) / (maxT - minT)) * (right - left);
       const y = (v: number) => bottom - (v / upper) * (bottom - top);
       areas[index] = { minT, maxT, left, right };
-      ctx.font = "10px ui-monospace, monospace";
+      ctx.font = LABEL_FONT;
       ctx.textBaseline = "middle";
       ctx.textAlign = "right";
       for (let i = 0; i * step <= upper + 1e-9; i++) {
@@ -219,16 +223,27 @@ export function createCharts(
       };
       if (samples.length) {
         ctx.fillStyle = COLORS.shade;
+        // One rectangle per tilted stage: per-sample rectangles overlap at
+        // sub-pixel edges and stripe the translucent band.
+        let runStart: number | null = null;
         samples.forEach((sample, j) => {
           if (sample.phase[index] === "FILL") return;
-          const end = samples[j + 1]?.t ?? time;
-          ctx.fillRect(x(sample.t), top, Math.max(1, x(end) - x(sample.t)), bottom - top);
+          runStart ??= sample.t;
+          const next = samples[j + 1];
+          if (next && next.phase[index] !== "FILL") return;
+          const end = next?.t ?? time;
+          ctx.fillRect(x(runStart), top, Math.max(1, x(end) - x(runStart)), bottom - top);
+          runStart = null;
         });
         ctx.strokeStyle = COLORS.shadeEdge;
         ctx.lineWidth = 1;
         ctx.setLineDash([]);
+        // Edge lines only where a tilted stage starts or ends, so a long tilt
+        // stays a light band instead of filling with one line per sample.
         samples.forEach((sample, j) => {
-          if (sample.phase[index] === "FILL" || samples[j - 1]?.phase[index] === "FILL") return;
+          if (j === 0) return;
+          const tilted = sample.phase[index] !== "FILL";
+          if (tilted === (samples[j - 1].phase[index] !== "FILL")) return;
           ctx.beginPath();
           ctx.moveTo(x(sample.t), top);
           ctx.lineTo(x(sample.t), bottom);
@@ -239,14 +254,14 @@ export function createCharts(
         samples.forEach((s) => ctx.lineTo(x(s.t), y(s.h[index])));
         ctx.lineTo(x(samples[samples.length - 1].t), bottom);
         ctx.closePath();
-        ctx.fillStyle = index === 0 ? "#1f7a760c" : "#4a7fa50d";
+        ctx.fillStyle = COLORS.waterFill;
         ctx.fill();
       }
       line("eq", COLORS.equilibrium, [1.5, 3.5], 1.25);
       line("drainEq", COLORS.equilibrium, [6, 3.5], 1.25);
       line("H", COLORS.threshold, [6, 4], 1.4);
       line("reset", COLORS.threshold, [3, 4], .85);
-      line("h", COLORS.water[index], [], 2);
+      line("h", COLORS.water, [], 2);
       ctx.setLineDash([]);
       events
         .filter((e) => e.tank === index && e.time >= minT)
@@ -285,7 +300,7 @@ export function createCharts(
         for (const sample of samples)
           if (Math.abs(sample.t - target) < Math.abs(nearest.t - target)) nearest = sample;
         const cx = x(nearest.t);
-        ctx.strokeStyle = "#8f9c92";
+        ctx.strokeStyle = COLORS.equilibrium;
         ctx.lineWidth = 1;
         ctx.setLineDash([2, 3]);
         ctx.beginPath();
@@ -297,14 +312,14 @@ export function createCharts(
         ctx.beginPath();
         ctx.arc(cx, y(nearest.h[index]), 3.2, 0, 2 * Math.PI);
         ctx.fill();
-        const label = `V ${nearest.h[index].toFixed(3)} · tip ${nearest.H[index].toFixed(2)} · ${nearest.t.toFixed(1)} s`;
+        const label = `V ${nearest.h[index].toFixed(3)}   tip at ${nearest.H[index].toFixed(2)}   t ${nearest.t.toFixed(1)} s`;
         const textWidth = ctx.measureText(label).width;
         const boxLeft = Math.min(Math.max(left, cx - textWidth / 2 - 6), right - textWidth - 12);
         ctx.fillStyle = "#ffffffee";
         ctx.fillRect(boxLeft, top + 1, textWidth + 12, 16);
-        ctx.strokeStyle = "#e7e8ea";
+        ctx.strokeStyle = COLORS.grid;
         ctx.strokeRect(boxLeft, top + 1, textWidth + 12, 16);
-        ctx.fillStyle = "#17191c";
+        ctx.fillStyle = COLORS.event;
         ctx.textAlign = "left";
         ctx.fillText(label, boxLeft + 6, top + 9);
         ctx.textAlign = "center";

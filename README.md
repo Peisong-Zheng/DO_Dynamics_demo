@@ -2,9 +2,23 @@
 
 英文交互教学网站：用两套鹿威（shishi-odoshi）启发的翻斗，比较自维持慢–快振荡、单稳态可激发事件和双稳态噪声驱动转换。储水量、倾角、出口、曲线及事件来自同一个物理引擎。
 
-使用 Vite + TypeScript + Three.js + 原生 HTML/CSS。几何体与材质在本地生成，运行不依赖 CDN、远程素材、API、登录或后端。
+使用 Vite + TypeScript + Three.js + 原生 HTML/CSS。几何体与材质在本地生成，字体（Literata、Barlow）经 npm 打包进构建产物，运行不依赖 CDN、远程素材、API、登录或后端。
 
 ## 本地运行与验证
+
+最简单的方式：在 Finder 中**双击根目录的 `start.command`**。“终端”会打开并运行它：按 `.nvmrc` 切换 Node（已安装 nvm 或 fnm 时），在 `node_modules` 缺失或落后于 lockfile 时执行 `npm ci`，然后启动开发服务器并自动打开浏览器。关闭终端窗口或按 Ctrl+C 即停止。启动失败时窗口会停住并显示原因。
+
+在终端中运行时也可附加参数：
+
+```bash
+./start.command preview   # 生产构建 + 本地预览，与 Cloudflare Pages 托管方式一致
+./start.command test      # 单元测试 + 类型检查
+./start.command check     # 单元测试 + 生产构建 + Chrome 浏览器验收（自动起停预览服务器）
+```
+
+`PORT` 可覆盖端口（开发默认 5173，预览/验收默认 4173），`NO_OPEN=1` 不自动打开浏览器。
+
+手动执行等价于：
 
 使用 `.nvmrc` 的 Node.js **24.14.0**，保留 `package-lock.json` 以复现依赖。
 

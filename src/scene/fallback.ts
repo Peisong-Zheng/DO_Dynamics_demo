@@ -30,11 +30,11 @@ const world=(p:Point3,angle:number)=>{const q=rotatePoint(p,angle);return{...q,y
 
 export function createFallback(host:HTMLElement,{onThresholdChange}:{onThresholdChange?:ThresholdChange}={}) {
   const root=document.createElement("div");root.className="scene-fallback";
-  const notice=document.createElement("div");notice.className="scene-fallback-notice";notice.textContent="2D view · All experiments remain active.";
+  const notice=document.createElement("div");notice.className="scene-fallback-notice";notice.textContent="Simplified 2D view. The simulation and every control still work.";
   host.append(notice,root);
   const controls=createCounterweightControls(host,onThresholdChange);
   const chamber=chamberGeometry(),startX=counterweightPosition(.55),endX=counterweightPosition(1.65);
-  const displays=["#267e79","#4a859f"].map((color,index)=>{
+  const displays=["#2f6496","#2f6496"].map((color,index)=>{
     const svg=document.createElementNS(SVG_NS,"svg");svg.setAttribute("viewBox","0 0 600 540");svg.setAttribute("role","img");
     svg.innerHTML=`<defs><linearGradient id="bamboo-gradient-${index}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e3cf92"/><stop offset=".25" stop-color="#c2a867"/><stop offset=".72" stop-color="#b69853"/><stop offset="1" stop-color="#8e7d43"/></linearGradient></defs>
       <ellipse cx="236" cy="402" rx="240" ry="37" fill="#c1c0ae"/><ellipse cx="236" cy="397" rx="229" ry="28" fill="#97a38b"/><ellipse cx="236" cy="394" rx="237" ry="31" fill="none" stroke="#cfcebd" stroke-width="7"/>
@@ -47,7 +47,7 @@ export function createFallback(host:HTMLElement,{onThresholdChange}:{onThreshold
       <path data-shell-clear fill="#d4e2c8" fill-opacity=".24"/>
       <path data-mouth fill="none" stroke="#e5d3a1" stroke-width="7"/>
       <path data-lip fill="#d0e1d0" fill-opacity=".40" stroke="#839e85" stroke-width="1.4"/>
-      <path data-tip-line fill="#a15446" fill-opacity=".08" stroke="#a15446" stroke-width="2" stroke-dasharray="7 5"/>
+      <path data-tip-line fill="#b3362c" fill-opacity=".08" stroke="#b3362c" stroke-width="2" stroke-dasharray="7 5"/>
       <path data-weight fill="none" stroke="#44533e" stroke-width="15"/><path data-weight-edge fill="none" stroke="#b5a062" stroke-width="3"/>
       <path data-pores fill="none" stroke="#596447" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 12"/>
       <path data-inflow fill="none" stroke="${color}" stroke-linecap="round"/><path data-runoff fill="none" stroke="${color}"/>
@@ -123,7 +123,7 @@ export function createFallback(host:HTMLElement,{onThresholdChange}:{onThreshold
       lastLineAngle=angle;
       if(volume!==waterlineVolume){waterlineVolume=volume;waterlinePoints=receivingWaterline(volume);linesDirty=true;}
       if(linesDirty)get("tip-line").setAttribute("d",waterlinePoints.length>=3?pointsPath(waterlinePoints.map(p=>world(p,angle))):"");
-      get("q").textContent=`q ${state.q.toFixed(3)}`;get("opening").textContent=`Outlet · ${state.params.kappa>=4?"wide":"throttled"}`;get("flow").textContent=state.opening>0?`flow ${(state.params.kappa*state.opening*state.h).toFixed(3)}`:"closed";
+      get("q").textContent=`q ${state.q.toFixed(3)}`;get("opening").textContent=`Outlet ${state.params.kappa>=4?"wide":"throttled"}`;get("flow").textContent=state.opening>0?`flow ${(state.params.kappa*state.opening*state.h).toFixed(3)}`:"closed";
       svg.dataset.angle=angle.toFixed(6);svg.dataset.bodyAngle=(REST_ANGLE-angle).toFixed(6);svg.dataset.volume=state.h.toFixed(6);
       svg.setAttribute("aria-label",`Reservoir ${index?"B":"A"}: stored water ${state.h.toFixed(3)}, tipping threshold ${state.params.H.toFixed(2)}, bamboo angle ${((REST_ANGLE-angle)*180/Math.PI).toFixed(1)} degrees.`);
       const ctm=svg.getScreenCTM();if(ctm){const hostRect=host.getBoundingClientRect();const screen=(p:Point3)=>{const q=project(p),r=new DOMPoint(q.x,q.y).matrixTransform(ctm);return{x:r.x-hostRect.left,y:r.y-hostRect.top};};controls.update(index as 0|1,{center:screen(weightPoint),railStart:screen(world({x:startX,y:0,z:0},angle)),railEnd:screen(world({x:endX,y:0,z:0},angle)),threshold:state.params.H,thresholdAtFraction:f=>thresholdForCounterweight(startX+(endX-startX)*f)});}

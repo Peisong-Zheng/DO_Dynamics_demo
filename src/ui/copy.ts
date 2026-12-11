@@ -33,25 +33,25 @@ export function describeRegime(tank: TankState): {
     };
   if (stableReceiving)
     return {
-      title: "Monostable · receiving",
+      title: "Monostable, rests upright",
       detail: `${branchValues} The only stable resting state receives water below the tipping threshold. A triggered tip is an excursion that returns toward the same equilibrium.${a === 0 ? " Add enough water to trigger one excursion." : canTip ? " Sufficiently sustained noise may trigger an excursion; event times are irregular." : " The current bounded noise cannot reach the tipping threshold by itself."}`,
     };
   return {
-    title: "Monostable · pouring",
+    title: "Monostable, rests tilted",
     detail: `${branchValues} The only stable resting state remains tilted while inflow balances drainage and any rim spill.${a > 0 && canReturn ? " Sufficiently weak inflow can trigger a temporary return before tipping again." : " At fixed mean inflow, the reservoir cannot drain to the return threshold from above."}`,
   };
 }
 
 export function describePhase(tank: TankState): string {
   if (tank.phase === "RETURN")
-    return tank.opening > 0 ? "Returning · outlet closing" : "Returning · outlet closed";
+    return tank.opening > 0 ? "Returning, outlet closing" : "Returning, outlet closed";
   if (tank.phase === "DRAIN") {
     if (tank.angle < TILT_ANGLE - 1e-6)
-      return tank.opening > 0 ? "Tipping · outlet opening" : "Tipping · outlet closed";
-    return "Pouring · tilted";
+      return tank.opening > 0 ? "Tipping, outlet opening" : "Tipping, outlet still closed";
+    return "Pouring";
   }
   const balance = tank.q - tank.params.k * tank.h;
-  if (Math.abs(balance) < 0.001) return "Receiving · flow balanced";
-  return balance > 0 ? "Receiving · accumulating" : "Receiving · water decreasing";
+  if (Math.abs(balance) < 0.001) return "Receiving, inflow matches leak";
+  return balance > 0 ? "Receiving, filling" : "Receiving, leaking faster than it fills";
 }
 

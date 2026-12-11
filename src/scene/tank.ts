@@ -227,12 +227,12 @@ export function createTank(color: number, reducedMotion = false): TankVisual {
   // Waterlines for the tip threshold, the return line and the noise-free
   // receiving equilibrium, drawn on the vessel itself, so how far the surface
   // still is from the threshold is visible rather than read off two numbers.
-  // Only the tipping threshold is marked on the vessel: a dashed band in a muted
-  // oxide red that stays legible against the bamboo without shouting. The return
+  // Only the tipping threshold is marked on the vessel: a dashed band in the
+  // red the plots and the threshold slider use, legible against the bamboo. The return
   // line and both equilibria are left to the plots.
-  const thresholdMaterial=new THREE.MeshBasicMaterial({color:0xa15446,transparent:true,opacity:.9,depthWrite:false,side:THREE.DoubleSide});
+  const thresholdMaterial=new THREE.MeshBasicMaterial({color:0xb3362c,transparent:true,opacity:.9,depthWrite:false,side:THREE.DoubleSide});
   const thresholdBand=makeBand(thresholdMaterial,7,body);
-  const thresholdFillMaterial=new THREE.MeshBasicMaterial({color:0xa15446,transparent:true,opacity:.06,depthWrite:false,side:THREE.DoubleSide});
+  const thresholdFillMaterial=new THREE.MeshBasicMaterial({color:0xb3362c,transparent:true,opacity:.06,depthWrite:false,side:THREE.DoubleSide});
   const thresholdFill=makeBand(thresholdFillMaterial,6,body);
 
   const fluid=createPolyhedronMesh(water);fluid.mesh.renderOrder=3;group.add(fluid.mesh);

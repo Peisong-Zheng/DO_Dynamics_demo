@@ -16,6 +16,8 @@
     "test:browser": "node scripts/browser-check.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/literata": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
     "three": "^0.186.0"
   },
   "devDependencies": {

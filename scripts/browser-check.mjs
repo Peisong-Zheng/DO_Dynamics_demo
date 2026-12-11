@@ -175,7 +175,7 @@ try {
     const near = (value, target) => Math.abs(value - target) < 10;
     let count = 0;
     for (let i = 0; i < data.length; i += 4) {
-      if (near(data[i], 31) && near(data[i + 1], 122) && near(data[i + 2], 118) && data[i + 3] > 200) count++;
+      if (near(data[i], 47) && near(data[i + 1], 100) && near(data[i + 2], 150) && data[i + 3] > 200) count++;
     }
     return count;
   });

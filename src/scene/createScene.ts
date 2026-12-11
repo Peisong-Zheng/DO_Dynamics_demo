@@ -45,7 +45,8 @@ export function createScene(host: HTMLElement, { reducedMotion = false, onThresh
   scene.add(key);
   const fill = new THREE.DirectionalLight(0xe3ede6, 1.5);
   fill.position.set(5, 5, -4); scene.add(fill);
-  const tanks = [createTank(0x267e79, reducedMotion), createTank(0x4a859f, reducedMotion)];
+  // Water is the same water in both reservoirs; the letters A and B identify them.
+  const tanks = [createTank(0x2f6496, reducedMotion), createTank(0x2f6496, reducedMotion)];
   tanks.forEach(tank => {tank.group.rotation.y=-.18;scene.add(tank.group);});
   const overlays = document.createElement("div");
   overlays.className = "scene-annotations";
