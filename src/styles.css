@@ -65,7 +65,7 @@ strong { font-weight: 600; }
 main { width: min(1180px, calc(100% - 64px)); margin: 0 auto 48px; }
 
 /* Title */
-.intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 40px 0 24px; }
+.intro { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 40px 0 24px; }
 h1 {
   font-family: var(--serif);
   font-weight: 600;
@@ -73,7 +73,6 @@ h1 {
   letter-spacing: -0.015em;
   line-height: 1.1;
 }
-.lead { font-family: var(--serif); font-size: 16px; line-height: 1.55; color: var(--graphite); margin-top: 10px; max-width: 38em; }
 .notes-trigger { flex: none; border-color: var(--rule-strong); color: var(--ink); padding: 8px 16px; }
 
 /* Experiment */
@@ -302,10 +301,9 @@ input[type="range"]::-moz-range-thumb { width: 13px; height: 13px; border-radius
 }
 @media (max-width: 699px) {
   main { width: calc(100% - 24px); margin-bottom: 24px; }
-  .intro { align-items: flex-start; gap: 12px; padding: 24px 0 18px; }
+  .intro { gap: 12px; padding: 24px 0 18px; }
   h1 { font-size: 32px; }
-  .lead { font-size: 14px; margin-top: 8px; }
-  .notes-trigger { font-size: 14px; padding: 6px 12px; margin-top: 2px; }
+  .notes-trigger { font-size: 14px; padding: 6px 12px; }
   .lab-toolbar { flex-wrap: wrap; padding: 12px 0; gap: 10px 8px; }
   .interaction-hint { flex-basis: 100%; max-width: none; font-size: 12px; order: 2; }
   .transport { gap: 8px; margin-left: 0; }

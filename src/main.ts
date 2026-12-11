@@ -37,7 +37,7 @@ function tankControls(index: TankIndex) {
 
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
   <main>
-    <header class="intro"><div><h1 id="page-title">The tipping point</h1><p class="lead">Two bamboo reservoirs fill, tip and empty. Both receive the same mean inflow: steady for A, randomly fluctuating for B.</p></div><button id="open-notes" class="notes-trigger" aria-haspopup="dialog" aria-controls="notes-dialog">Notes</button></header>
+    <header class="intro"><h1 id="page-title">The tipping point</h1><button id="open-notes" class="notes-trigger" aria-haspopup="dialog" aria-controls="notes-dialog">Notes</button></header>
     <section class="lab" aria-label="Interactive tilting reservoir experiment">
       <div class="lab-toolbar">
         <p class="interaction-hint" id="threshold-hint">Drag the weight or move the threshold slider.</p>
